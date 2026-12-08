@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claude-chats</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="toolbar">
+  <select id="project" aria-label="Projeto">
+    <option value="">Todos os projetos</option>
+  </select>
+  <input id="search" type="search" placeholder="Buscar…" autocomplete="off" spellcheck="false" aria-label="Buscar">
+  <select id="order" aria-label="Ordem da conversa">
+    <option value="recent">Mais recentes primeiro</option>
+    <option value="oldest">Mais antigas primeiro</option>
+  </select>
+  <span id="counter" class="counter" aria-live="polite"></span>
+  <button id="prev" type="button" title="Anterior (Shift+Enter)" aria-label="Ocorrência anterior">↑</button>
+  <button id="next" type="button" title="Próxima (Enter)" aria-label="Próxima ocorrência">↓</button>
+</header>
+<main>
+  <nav id="sessions" class="sessions" aria-label="Sessões"></nav>
+  <article id="session" class="session">
+    <p class="empty">Escolha uma sessão na lista.</p>
+  </article>
+</main>
+</body>
+</html>
