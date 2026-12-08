@@ -281,7 +281,18 @@ function fillBody(body, block) {
   const occurrences = [];
   body.replaceChildren();
   buildDom(applyMatches(nodes, block.matches), body, occurrences);
+  if (block.markdown) addCodeCopyButtons(body);
   return occurrences;
+}
+
+function addCodeCopyButtons(body) {
+  for (const pre of body.querySelectorAll("pre")) {
+    const code = pre.querySelector("code");
+    if (!code) continue;
+    const wrapper = el("div", "code-block");
+    pre.replaceWith(wrapper);
+    wrapper.append(pre, copyButton(code.textContent, "Copiar o código"));
+  }
 }
 
 async function copyText(text) {
@@ -314,10 +325,10 @@ function copyWithTextarea(text) {
   return copied;
 }
 
-function copyButton(text) {
+function copyButton(text, title = "Copiar o texto sem formatação") {
   const button = el("button", "copy", "Copiar");
   button.type = "button";
-  button.title = "Copiar o texto sem formatação";
+  button.title = title;
   let timer = null;
   button.addEventListener("click", async (event) => {
     event.preventDefault();
