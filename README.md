@@ -1,4 +1,6 @@
-# claude-chats
+# llm_history
+
+> Projeto independente, sem afiliação com a Anthropic. Claude e Claude Code são marcas da Anthropic.
 
 Visualizador local das sessões do [Claude Code](https://claude.com/claude-code). Lê os arquivos `.jsonl` que o Claude Code grava em `~/.claude/projects/` e mostra uma janela no navegador onde você:
 
@@ -20,6 +22,13 @@ Cada bloco tem um botão **Copiar**, que copia o texto cru (sem renderizar o mar
 
 Python 3.12 ou mais novo. Não tem dependências para instalar.
 
+## Instalação
+
+```bash
+git clone https://github.com/pcastelan/llm_history.git
+cd llm_history
+```
+
 ## Uso
 
 ```bash
@@ -33,7 +42,7 @@ Depois abra `http://localhost:8765`. A primeira indexação roda em segundo plan
 Do jeito acima, o terminal fica preso até você apertar Ctrl+C. Para iniciar o servidor em segundo plano e liberar o terminal, adicione estas funções ao `~/.bashrc` (ou `~/.zshrc`, ou a outro arquivo que ele carregue) e troque o valor de `CLAUDE_CHATS_DIR` pela pasta onde você clonou o projeto:
 
 ```bash
-CLAUDE_CHATS_DIR="$HOME/claude-chats"
+CLAUDE_CHATS_DIR="$HOME/llm_history"
 
 _claude_history_pid() {
   local pid
